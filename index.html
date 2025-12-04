@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Interativo de Lógica de Programação com JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Guia Interativo de Lógica de Programação com JavaScript</h1>
+    <div class="menu">
+        <h3>Seções</h3>
+        <a href="#variaveis">Variáveis e Tipos de Dados</a>
+        <a href="#arrays">Arrays</a>
+        <a href="#opmat">Operadores Matemáticos</a>
+        <a href="#oprel">Operadores Relacionais</a>
+        <a href="#oplog">Operadores Lógicos</a>
+        <a href="#ifelse">Estruturas Condicional IF/Else</a>
+        <a href="#switchcase">Estrutura de Seleção Switch/Case</a>
+        <a href="#while">Estrutura de Repetição While</a>
+        <a href="#for">Estrutura de Repetição For</a>
+        <a href="#dowhile">Estrutura de Repetição DoWhile</a>
+        <a href="#foreach">Estrutura de Repetição ForEach</a>
+        <a href="#funcoes">Funções em JavaScript</a>
+    </div>
+    <main>
+        <section id="variaveis">
+            <h2>Variáveis e Tipos de Dados</h2>
+            <div class="caixaconteudo"> 
+                <p>As variáveis dentro do JavaScript armazenam valores usados pelo programa. Geralmente, elas são criadas com let, onde é possível alterar o valor posteriormente, ou const, onde isso não é possível. Dentro dos valores presentes nessas variáveis, existem tipos de dados que podem ser: string (textos), number (números inteiros ou decimais), boolean (verdadeiro ou falso), null (valor que é definido como vazio pelo programador) e undefined (quando um valor não é dado a uma variável declarada). Os tipos de dados são verificados com o typeof.</p>
+            </div>
+            
+
+            <div class="caixaconteudo">
+                <h3>Teste o tipo de Dado</h3>
+                 <pre><code>
+function verificar() {
+  let valor = document.getElementById("valor").value.trim();
+  let tipo;
+
+  if (valor === "") {
+    tipo = "undefined";
+  } else if (valor.toLowerCase() === "null") {
+    tipo = "null";
+  } else if (valor.toLowerCase() === "true" || valor.toLowerCase() === "false") {
+    tipo = "boolean";
+  } else if (!isNaN(valor)) {
+    tipo = "number";
+  } else {
+    tipo = "string";
+  }
+
+  document.getElementById("resultado").innerText = "Tipo detectado: " + tipo;
+}
+                 </code></pre>
+                <input id="valor" type="text" placeholder="Digite algo de sua escolha">
+                <button onclick="verificartipo()">Verificar tipo</button>
+                <p id="resultado"></p>
+
+            </div>
+        </section>
+        <script>
+            function verificartipo(){
+                let valor = document.getElementById("valor").value.trim();
+    let tipo;
+    if (valor === "") {
+      tipo = "undefined";
+    }
+   
+    else if (valor.toLowerCase() === "null") {
+      tipo = "null";
+    }
+   
+    else if (valor.toLowerCase() === "true" || valor.toLowerCase() === "false") {
+      tipo = "boolean";
+    }
+
+    else if (!isNaN(valor)) {
+      tipo = "number";
+    }
+   
+    else {
+      tipo = "string";
+    }
+
+    document.getElementById("resultado").innerText = "Tipo detectado: " + tipo;
+  }
+            
+        </script>
+        <section id="arrays">
+            <h2>Arrays</h2>
+            <div class="caixaconteudo"> 
+                <p>Dentro do JavaScript, as arrays armazenam diversos valores dentro de uma variável, formando uma lista. Os lugares ocupados por esses item começam no zero e se chamam índices e dentro de uma array podem ser guardados diversos tipos de dados, sejam eles textos, números ou valores booleanos. Os métodos utilizados para manipular esses itens são: push(), que adiciona um item no final da fila, pop(), que remove o último, shift(), que tira o primeiro e unshift(), que inclui algo no início da array.</p>
+            </div>
+            
+
+            <div class="caixaconteudo">
+                <h3>Crie um Array</h3>
+                 <pre><code>
+    let itens = [];
+    function adicionar(){
+        let valor = document.getElementById("item").value;
+        itens.push(valor);
+        document.getElementById("lista").innerText = itens.join(" | ")
+                 </code></pre>
+                <input id="item" type="text" placeholder="Adicione um item">
+                <button onclick="adicionar()">Adicionar</button>
+                <p id="lista"></p>
+
+            </div>
+            <script>
+                let itens = [];
+                function adicionar(){
+                    let valor = document.getElementById("item").value;
+                    itens.push(valor);
+                    document.getElementById("lista").innerText = itens.join(" | ")
+                }
+            </script>
+        </section>
+        <section id="opmat">
+            <h2>Operadores Matemáticos</h2>
+            <div class="caixaconteudo"> 
+                <p>Operadores matemáticos dentro do JavaScript realizam cálculos e manipulam valores numéricos no código. Os mais usados são: a adição(+), soma dois valores; a subtração(-), que calcula a diferença entre eles; a multiplicação(*), multiplica os números; e a divisão(/), divide um pelo outro. O módulo (%) e o expoente(**), além dos anteriores, calculam o resto da divisão e elevam o número a uma potência, respectivamente.</p>
+            </div>       
+            <div class="caixaconteudo">
+                <h3>Calcule</h3>
+                 <pre><code>
+function calcular() {
+    let n1 = Number(document.getElementById("n1").value);
+    let n2 = Number(document.getElementById("n2").value);
+    let texto =
+    "Soma: " + (n1 + n2) + "<br>"+
+    "Subtração: " + (n1 - n2) + "<br>"+
+    "Multiplicação: " + (n1 * n2) + "<br>"+
+    "Divisão: " + (n1 / n2) + "<br>"+
+    "Módulo: " + (n1 % n2) + "<br>"+
+    "Exponenciação: " + (n1 ** n2);
+
+    document.getElementById("res").innerHTML = texto;
+    }
+                 </code></pre>
+                <input id="n1" type="number" placeholder="Adicione um número">
+                <input id="n2" type="number" placeholder="Adicione outro número">
+                <button onclick="calcular()">Calcular</button>
+                <p id="res"></p>
+
+            </div> 
+
+                <script>
+function calcular() {
+  let n1 = Number(document.getElementById("n1").value);
+  let n2 = Number(document.getElementById("n2").value);
+
+  let texto =
+    "Soma: " + (n1 + n2) + "<br>" +
+    "Subtração: " + (n1 - n2) + "<br>" +
+    "Multiplicação: " + (n1 * n2) + "<br>" +
+    "Divisão: " + (n1 / n2) + "<br>" +
+    "Módulo: " + (n1 % n2) + "<br>" +
+    "Exponenciação: " + (n1 ** n2);
+
+  document.getElementById("res").innerHTML = texto;
+}
+            </script>
+        </section>
+        <section id="oprel">
+            <h2>Operadores Relacionais</h2>
+             <div class="caixaconteudo"> 
+                <p>No JavaScript comparam valores e seus resultados são booleanos. Os principais são: > (maior que), < (menor que), >= (maior ou igual) e <= (menor ou igual). Para igualdade os operadores são: ==, compara valores mas ignora o tipo, e ===, que compara valor e tipo. E para diferença: !=, diferente mas ignora o tipo e !==, diferente e considera o tipo.</p>
+            </div>
+            <div class="caixaconteudo">
+                <h3>Compare os valores</h3>
+                <pre><code>function comparar() {
+  let a = Number(document.getElementById("v1").value);
+  let b = Number(document.getElementById("v2").value);
+
+  let texto =
+    "a > b : " + (a > b) + "<br>" 
+    "a < b : " + (a < b) + "<br>" 
+    "a >= b : " + (a >= b) + "<br>" 
+    "a <= b : " + (a <= b) + "<br>" 
+    "a == b : " + (a == b) + "<br>" 
+    "a === b : " + (a === b) + "<br>" 
+    "a != b : " + (a != b) + "<br>" 
+    "a !== b : " + (a !== b);
+
+  document.getElementById("resultado2").innerHTML = texto;
+}</code></pre>
+                <input id="v1" type="number" placeholder="Adicione um valor">
+                <input id="v2" type="number" placeholder="Adicione outro valor">
+                <button onclick="comparar()">Comparar</button>
+                <p id="resultado2"></p>
+            </div>
+            <script>
+function comparar() {
+  let a = Number(document.getElementById("v1").value);
+  let b = Number(document.getElementById("v2").value);
+
+  let texto =
+    "a > b : " + (a > b) + "<br>" +
+    "a < b : " + (a < b) + "<br>" +
+    "a >= b : " + (a >= b) + "<br>" +
+    "a <= b : " + (a <= b) + "<br>" +
+    "a == b : " + (a == b) + "<br>" +
+    "a === b : " + (a === b) + "<br>" +
+    "a != b : " + (a != b) + "<br>" +
+    "a !== b : " + (a !== b);
+
+  document.getElementById("resultado2").innerHTML = texto;
+}
+</script>
+        </section>
+        <section id="oplog">
+            <h2>Operadores Lógicos</h2>
+             <div class="caixaconteudo"> 
+                <p>São usados para combinar condições e criar testes complexos, também retornam valores booleanos. Os principais operadores lógicos são: AND(&&), só é verdadeiro quando todas as condições são verdadeiras; OR(||) é verdadeiro quando pelo menos uma é verdadeira; e o NOT(!), que inverte o valor lógico. Eles ajudam a tomar decisões, em verificar várias regras rapidamente ou negar uma condição.</p>
+            </div>
+            <div class="caixaconteudo">
+                <h3>Teste a Lógica</h3>
+                <pre><code></code></pre>
+                <input type="checkbox" id="con1"> Condição 1 (true/false)
+                <input type="checkbox" id="con2"> Condição 2 (true/false)
+                <button onclick="testarlog()">Testar</button>
+                <p id="saidalog"></p>
+            </div>
+            <script>
+                function testarlog(){
+                    let c1 = document.getElementById("con1").checked;
+                    let c2 = document.getElementById("con2").checked;
+                    let texto =
+                    "c1 && c2 : " + (c1 && c2) + "<br>" +
+                    "c1 || c2 : " + (c1 || c2) + "<br>" +
+                    "!c1 : " + (!c1) + "<br>" +
+                    "!c2 : " + (!c2);
+                document.getElementById("saidalog").innerHTML = texto;
+                }
+            </script>
+        </section>
+        <section id="ifelse">
+            <h2>Estruturas Condicional IF/Else</h2>
+             <div class="caixaconteudo"> 
+                <p>IF/ELSE é utilizada quando o programa precisa tomar decisões permitindo a execução do código apenas se a condição for verdadeira. Muito utilizada para criar regras, verificações e caminhos alternativos, também funciona no teste de condições diferentes em sequência.</p>
+            </div>
+            <div class="caixaconteudo">  
+            <h3>Verifique a idade</h3>
+            <pre><code>
+                  function verificaridade(){
+                let idade = Number(document.getElementById("idade").value);
+                let msg ="";
+                if(idade < 0){
+                    msg = "Idade inválida.";
+                }
+                else if (idade <= 12){
+                    msg ="Você é criança.";
+                }
+                else if (idade <=18){
+                    msg = "Você é adolescente.";
+                }
+                else{
+                    msg = "Você é adulto"
+                }
+                document.getElementById("resultadoifelse").innerText = msg;
+            }
+            </code></pre>
+            <input type="number" id="idade" placeholder="Digite sua idade">
+            <button onclick="verificaridade()">Verificar</button>
+            <p id="resultadoifelse"></p>
+            </div>
+          <script>
+            function verificaridade(){
+                let idade = Number(document.getElementById("idade").value);
+                let msg ="";
+                if(idade < 0){
+                    msg = "Idade inválida.";
+                }
+                else if (idade <= 12){
+                    msg ="Você é criança.";
+                }
+                else if (idade <=18){
+                    msg = "Você é adolescente.";
+                }
+                else{
+                    msg = "Você é adulto"
+                }
+                document.getElementById("resultadoifelse").innerText = msg;
+            }
+          </script>
+        </section>
+        <section id="switchcase">
+            <h2>Estrutura de Seleção Switch/Case</h2>
+            <div class="caixaconteudo"> 
+                <p>É usada quando é necessário comparar valores com muitas possibilidades diferentes. É um caso alternativa ao else if, organizando o código. Em cada case tem um valor que vai ser comparado com o valor dentro do switch, quando eles combinarem o bloco é executado. O break impede que o código seja efetuado quando o case combina. Se nenhum é correspondente, o default funciona como um senão.</p>
+            </div>
+         <div class="caixaconteudo">
+                <h3>Ver dia</h3>
+                <pre><code>
+                    function verdia() {
+  let numero = Number(document.getElementById("dia").value);
+  let resultado = "";
+
+  switch (numero) {
+    case 1:
+      resultado = "Domingo";
+      break;
+    case 2:
+      resultado = "Segunda-feira";
+      break;
+    case 3:
+      resultado = "Terça-feira";
+      break;
+    case 4:
+      resultado = "Quarta-feira";
+      break;
+    case 5:
+      resultado = "Quinta-feira";
+      break;
+    case 6:
+      resultado = "Sexta-feira";
+      break;
+    case 7:
+      resultado = "Sábado";
+      break;
+    default:
+      resultado = "Valor inválido. Digite de 1 a 7.";
+  }
+
+  document.getElementById("resultado-switch").innerText = resultado;
+}
+                </code></pre>
+                <input type="number" id="dia" placeholder="Digite o número do dia">
+                <button onclick="verdia()">Ver dia</button>
+                <p id="resultado-switch"></p>
+            </div>
+                <script>
+                function verdia() {
+  let numero = Number(document.getElementById("dia").value);
+  let resultado = "";
+
+  switch (numero) {
+    case 1:
+      resultado = "Domingo";
+      break;
+    case 2:
+      resultado = "Segunda-feira";
+      break;
+    case 3:
+      resultado = "Terça-feira";
+      break;
+    case 4:
+      resultado = "Quarta-feira";
+      break;
+    case 5:
+      resultado = "Quinta-feira";
+      break;
+    case 6:
+      resultado = "Sexta-feira";
+      break;
+    case 7:
+      resultado = "Sábado";
+      break;
+    default:
+      resultado = "Valor inválido. Digite de 1 a 7.";
+  }
+
+  document.getElementById("resultado-switch").innerText = resultado;
+}
+</script>
+            </div>
+        </section>
+        <section id="while">
+            <h2>Estrutura de Repetição While</h2>
+             <div class="caixaconteudo"> 
+                <p>O while é um loop que ajuda na execução de um código enquanto a condição for verdadeira, antes de cada repetição o programa verifica a condição, se for verdadeira o bloco é executado e se for falsa não. Ajuda quando o código precisa se repetir muitas vezes e ele continua até ser parado.</p>
+            </div>
+            <div class="caixaconteudo">
+                <h3>Contador</h3>
+                <pre><code>
+                    function contar(){
+                let limite = Number(document.getElementById("limite").value);
+                let contador = 1;
+                let texto = "";
+                if(limite <= 0){
+                    document.getElementById("resultadowhile").innerText = "Digite um número maior que zero.";
+                    return;
+                }
+                while(contador <= limite){
+                    texto += contador + "";
+                    contador ++;
+                }
+                document.getElementById("resultadowhile").innerText = texto;
+                }
+                </code></pre>
+                <input type="number" id="limite" placeholder="Digite um número">
+                <button onclick="contar()">Contar</button>
+                <p id="resultadowhile"></p>
+            </div>
+            <script>
+                function contar(){
+                let limite = Number(document.getElementById("limite").value);
+                let contador = 1;
+                let texto = "";
+                if(limite <= 0){
+                    document.getElementById("resultadowhile").innerText = "Digite um número maior que zero.";
+                    return;
+                }
+                while(contador <= limite){
+                    texto += contador + "";
+                    contador ++;
+                }
+                document.getElementById("resultadowhile").innerText = texto;
+                }
+            </script>
+        </section>
+        <section id="for">
+            <h2>Estrutura de Repetição For</h2>
+             <div class="caixaconteudo"> 
+                <p>O for é usado quando o programador sabe quantas vezes é necessário repetir o código. E ele é dividido em três partes que são: a inicialização onde uma variável contadora é criada; condição, onde é determinado até quando o loop vai continuar; e o incremento, que atualiza o contador quando o loop se repete. A cada volta , o JavaScript executa o bloco dentro do for, e verifica a condição e confinua até que ela seja falsa. </p>
+            </div>
+            <div class="caixaconteudo">
+                <h3>Contar</h3>
+                <pre><code>
+                    function contarfor(){
+                    let limite = Number(document.getElementById("limitefor").value);
+                    let texto = "";
+                    if(limite <= 0){
+                        document.getElementById("resultadofor").innerText = "Digite um número maior que zero.";
+                        return;
+                    }
+                    for(let i = 1; i <= limite;i++)
+                    {
+                        texto += i + " ";
+                    }
+                    document.getElementById("resultadofor").innerText = texto;
+                }     
+                </code></pre>
+                <input type="number" id="limitefor" placeholder="Digite um número">
+                <button onclick="contarfor()">Contar</button>
+                <p id="resultadofor"></p>
+            </div>
+            <script>
+                function contarfor(){
+                    let limite = Number(document.getElementById("limitefor").value);
+                    let texto = "";
+                    if(limite <= 0){
+                        document.getElementById("resultadofor").innerText = "Digite um número maior que zero.";
+                        return;
+                    }
+                    for(let i = 1; i <= limite;i++)
+                    {
+                        texto += i + " ";
+                    }
+                    document.getElementById("resultadofor").innerText = texto;
+                }     
+            </script>
+        </section>
+        <section id="dowhile">
+            <h2>Estrutura de Repetição DoWhile</h2>
+             <div class="caixaconteudo"> 
+                <p>O DoWhile é um loop do JavaScript que garante que o código executará o bloco de código pelo menos uma vez mesmo que a condição seja falsa desde o início.</p>
+            </div>
+            <div class="caixaconteudo">
+                <h3>Interação com o usuário</h3>
+                <code><pre>
+                      function iniciarloop(){
+                    let resposta;
+                    do{
+                        resposta = prompt("Digite 'ok' para continuar:");
+                    }
+                    while (resposta !== "ok");
+                    alert("Você digitou corretamente! Loop encerrado")
+                }
+                </pre></code>
+                <button onclick="iniciarloop()">Iniciar Interação</button>
+            </div>
+            <script>
+                function iniciarloop(){
+                    let resposta;
+                    do{
+                        resposta = prompt("Digite 'ok' para continuar:");
+                    }
+                    while (resposta !== "ok");
+                    alert("Você digitou corretamente! Loop encerrado")
+                }
+            </script>
+        </section>
+        <section id="foreach">
+            <h2>Estrutura de Repetição ForEach</h2>
+             <div class="caixaconteudo"> 
+                <p>forEach é usado em arrays para executar uma função diferente para cara elemento presente no array, sendo uma forma mais simples de percorrer listas no JavaScript. Ele percorre o array e da uma ação para cada um.</p>
+            </div>
+           <div class="caixaconteudo">
+    <h3>Frutas</h3>
+    <pre><code>
+          function mostrarfrutas() {
+        const frutas = ["Maçã", "Banana", "Uva", "Laranja"];
+        let texto = "";
+
+        frutas.forEach(function(fruta, indice) {
+            texto += `${indice} - ${fruta}<br>`;
+        });
+
+        document.getElementById("resultadoforeach").innerHTML = texto;
+    }
+    </code></pre>
+    <button onclick="mostrarfrutas()">Mostrar Frutas</button>
+    <p id="resultadoforeach" class="resultado"></p>
+</div>
+
+<script>
+    function mostrarfrutas() {
+        const frutas = ["Maçã", "Banana", "Uva", "Laranja"];
+        let texto = "";
+
+        frutas.forEach(function(fruta, indice) {
+            texto += `${indice} - ${fruta}<br>`;
+        });
+
+        document.getElementById("resultadoforeach").innerHTML = texto;
+    }
+</script>
+        </section>
+        <section id="funcoes">
+            <h2>Funções em JavaScript</h2>
+             <div class="caixaconteudo"> 
+                <p>As funções são blocos de código que executam uma tarefa específica, elas organizam o programa, reaproveitam o código e evitam repetir instruções.</p>
+            </div>
+            <div class="caixaconteudo">
+                <h3>Soma</h3>
+                <pre><code>
+                      function somar() {
+        const x = document.getElementById("num1").value;
+        const y = document.getElementById("num2").value;
+        const num1 = parseFloat(x) || 0;
+        const num2 = parseFloat(y) || 0;
+         const soma = num1 + num2;
+        document.getElementById("resultadofuncoes").innerHTML = 
+            `Resultado: ${soma}`;
+    }
+                </code></pre>
+                <input type="number" id="num1" placeholder="Digite um número">
+                <input type="number" id="num2" placeholder="Digite outro número">
+                <button onclick="somar()">Somar</button>
+                <p id="resultadofuncoes"></p>
+            </div>
+            <script>
+                function somar() {
+        const x = document.getElementById("num1").value;
+        const y = document.getElementById("num2").value;
+        const num1 = parseFloat(x) || 0;
+        const num2 = parseFloat(y) || 0;
+         const soma = num1 + num2;
+        document.getElementById("resultadofuncoes").innerHTML = 
+            `Resultado: ${soma}`;
+    }
+            </script>
+        </section>
+    </main>
+</body>
+</html>

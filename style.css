@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@200..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+body{
+    background: #83030e;
+}
+.menu{
+    font-family: Stack Sans Text;
+    position: fixed;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 100%;
+  background: #520404;
+  padding: 20px;
+  color: white;
+  overflow-y: auto;
+  font-size: 20px;
+  scrollbar-width:initial;
+  scrollbar-color: #811212#520404 ;
+}
+.menu h3{
+    margin-bottom: 15px;
+  font-size: 45px;
+  font-family: Stack Sans Text;
+
+}
+.menu a{
+      display: block;
+  color: #dbeafe;
+  text-decoration: none;
+  padding: 8px ;
+  font-size: 15px;
+  background-color: #811212;
+  padding: 10px ;
+  margin: 8px;
+  border-radius: 6px;
+  
+}
+main{
+    font-family: Stack Sans text;
+    margin-left: 240px;
+    padding: 60px ;
+    font-weight: bolder;
+    color: white;
+    
+}
+.menu a:hover{
+    background-color: #8d1f1f;
+}
+.caixaconteudo{
+    font-family: Open Sans;
+    padding: 20px;
+    background-color: #88040f;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    font-size: 18px;
+    margin: 10px;
+}
+h1{
+    font-family: Stack Sans text;
+    margin-left: 240px;
+    padding: 60px ;
+    font-weight: bolder;
+    color: white;
+    font-size: 80px;
+}
+h2{
+    font-size: 30px;
+    font-family: Stack Sans Text;
+}
+button{
+    background-color: #520404;
+    border: none;
+    padding: 5px;
+    border-radius: 5px;
+    color: white;
+    font-size: 25px;
+}
+input{
+    border: none;
+      background-color: #520404;
+    border: none;
+    padding: 5px;
+    border-radius: 5px;
+    color: white;
+    font-size: 25px;
+}
